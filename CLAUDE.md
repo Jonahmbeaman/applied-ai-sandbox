@@ -31,6 +31,9 @@ pytest tests/test_task_01.py
 
 ## Conventions
 
+- By nature claude will want to do the simplest, easiest, most successful version of a task it can do. If given something deemed vague or requiring clarification, then err on the side of more, not less. Assume I am going for a fully functional, scalable version and always build from the ground up with a strong base that can be improved on and allows for change and efficiency with other systems.
+
+
 - Each task corresponds to a `tests/test_task_NN.py` file. The task is
   "done" when those tests pass.
 - Don't edit `tests/` to make them pass — change `app.py` / `templates/`
