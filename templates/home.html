@@ -10,6 +10,11 @@
     .note { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
     .note h3 { margin: 0 0 0.5rem; }
     a.btn { display: inline-block; background: #1a2540; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.25rem 0 0.5rem; }
+    .chip { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; background: #eef; color: #1a2540; font-size: 0.85rem; text-decoration: none; border: 1px solid #dde; }
+    .chip.active { background: #1a2540; color: #fff; border-color: #1a2540; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+    .chips .chip { font-size: 0.78rem; padding: 0.12rem 0.55rem; cursor: default; }
   </style>
 </head>
 <body>
@@ -18,16 +23,30 @@
 
   <a class="btn" href="{{ url_for('new_note') }}">+ New note</a>
 
-  <h2 style="margin-top: 2rem;">Your notes ({{ notes|length }})</h2>
+  {% if all_tags %}
+    <nav class="filter-bar" aria-label="Filter notes by tag">
+      <a href="{{ url_for('home') }}" class="chip{% if not active_tag %} active{% endif %}">All</a>
+      {% for tag in all_tags %}
+        <a href="{{ url_for('home', tag=tag) }}" class="chip{% if active_tag == tag %} active{% endif %}">{{ tag }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  <h2 style="margin-top: 1.5rem;">Your notes ({{ notes|length }}){% if active_tag %} <small style="font-weight: 400; color: #666;">tagged <em>{{ active_tag }}</em></small>{% endif %}</h2>
   {% if notes %}
     {% for note in notes %}
       <div class="note">
         <h3>{{ note.title }}</h3>
         <p>{{ note.body }}</p>
+        {% if note.tags %}
+          <div class="chips">
+            {% for tag in note.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
+          </div>
+        {% endif %}
       </div>
     {% endfor %}
   {% else %}
-    <p>No notes yet.</p>
+    <p>No notes{% if active_tag %} with tag <em>{{ active_tag }}</em>{% endif %} yet.</p>
   {% endif %}
 </body>
 </html>
