@@ -18,7 +18,16 @@ def create_app() -> Flask:
 
     @app.route("/")
     def home():
-        return render_template("home.html", notes=app.notes)
+        q = (request.args.get("q") or "").strip().lower()
+        if q:
+            visible = [
+                n for n in app.notes
+                if q in (n.get("title") or "").lower()
+                or q in (n.get("body") or "").lower()
+            ]
+        else:
+            visible = app.notes
+        return render_template("home.html", notes=visible, query=q)
 
     @app.route("/notes/new", methods=["GET", "POST"])
     def new_note():

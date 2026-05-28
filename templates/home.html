@@ -18,7 +18,11 @@
 
   <a class="btn" href="{{ url_for('new_note') }}">+ New note</a>
 
-  <h2 style="margin-top: 2rem;">Your notes ({{ notes|length }})</h2>
+  <form method="GET" action="{{ url_for('home') }}" style="margin: 1.25rem 0 0.5rem;">
+    <input type="text" name="q" value="{{ query or '' }}" placeholder="Search title or body..." style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; font: inherit;">
+  </form>
+
+  <h2 style="margin-top: 1.5rem;">Your notes ({{ notes|length }}){% if query %} <small style="font-weight: 400; color: #666;">matching <em>{{ query }}</em></small>{% endif %}</h2>
   {% if notes %}
     {% for note in notes %}
       <div class="note">
