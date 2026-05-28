@@ -46,3 +46,12 @@ pytest tests/test_task_01.py
 - Run `pytest` after each substantive change.
 - If Claude proposes editing a test to "make it pass," push back. The
   tests are the spec.
+
+## When the spec is vague
+
+By nature Claude will want to do the simplest, easiest, most successful
+version of a task it can do. If given something deemed vague or
+requiring clarification, then err on the side of more, not less. Assume
+I am going for a fully functional, scalable version and always build
+from the ground up with a strong base that can be improved on and
+allows for change and efficiency with other systems.
